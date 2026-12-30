@@ -36,7 +36,7 @@ static_assert(alignof(liara_module_info_t) == 8u, "ABI: alignof(liara_module_inf
 static_assert(offsetof(liara_module_info_t, struct_version) == 0u, "ABI: offsetof(liara_module_info_t.struct_version) changed");
 static_assert(offsetof(liara_module_info_t, abi_version) == 4u, "ABI: offsetof(liara_module_info_t.abi_version) changed");
 static_assert(offsetof(liara_module_info_t, module_version) == 8u, "ABI: offsetof(liara_module_info_t.module_version) changed");
-static_assert(offsetof(liara_module_info_t, reserved) == 12u, "ABI: offsetof(liara_module_info_t.reserved) changed");
+static_assert(offsetof(liara_module_info_t, abi_prerelease) == 12u, "ABI: offsetof(liara_module_info_t.abi_prerelease) changed");
 static_assert(offsetof(liara_module_info_t, module_name) == 16u, "ABI: offsetof(liara_module_info_t.module_name) changed");
 static_assert(offsetof(liara_module_info_t, abi_version_str) == 24u, "ABI: offsetof(liara_module_info_t.abi_version_str) changed");
 static_assert(offsetof(liara_module_info_t, module_version_str) == 32u, "ABI: offsetof(liara_module_info_t.module_version_str) changed");

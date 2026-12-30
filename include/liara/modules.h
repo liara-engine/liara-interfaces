@@ -22,10 +22,10 @@ extern "C" {
 LIARA_TYPEDEF_STRUCT(liara_module_info_t, uint32_t struct_version; /**< Version of the liara_module_info_t structure. */
                      uint32_t abi_version;                         /**< ABI version of the module. */
                      uint32_t module_version;                      /**< Version of the module. */
-                     uint32_t reserved;                            /**< Reserved for future use. */
-                     const char* module_name;                      /**< Name of the module. */
-                     const char* abi_version_str;                  /**< String representation of the ABI version. */
-                     const char* module_version_str;               /**< String representation of the module version. */
+                     uint32_t abi_prerelease;        /**< Alpha number of the ABI version, 0 for a final version. */
+                     const char* module_name;        /**< Name of the module. */
+                     const char* abi_version_str;    /**< String representation of the ABI version. */
+                     const char* module_version_str; /**< String representation of the module version. */
 );
 
 #define LIARA_MODULE_INFO_VERSION 1U /**< Current version of the liara_module_info_t structure. */

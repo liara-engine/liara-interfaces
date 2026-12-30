@@ -34,6 +34,26 @@ extern "C" {
  */
 #define LIARA_PRIVATE_CMAKE_VERSION_PATCH @PROJECT_VERSION_PATCH@
 
+/**
+ * @brief The alpha number of the Liara interface, or 0 for a final version.
+ *
+ * The value is automatically generated from the CMake configuration and should not be modified manually.
+ *
+ * @warning Please do not use this macro directly. Use `LIARA_ABI_VERSION_PRERELEASE` from `liara/abi_version.h` instead.
+ *          This macro is intended for internal use only and may change without notice.
+ */
+#define LIARA_PRIVATE_CMAKE_VERSION_PRERELEASE @LIARA_INTERFACES_PRERELEASE@
+
+/**
+ * @brief The suffix of the version string, `-alpha.N`, or an empty string for a final version.
+ *
+ * The value is automatically generated from the CMake configuration and should not be modified manually.
+ *
+ * @warning Please do not use this macro directly. It is part of `LIARA_ABI_VERSION_STR` from `liara/abi_version.h`.
+ *          This macro is intended for internal use only and may change without notice.
+ */
+#define LIARA_PRIVATE_CMAKE_VERSION_PRERELEASE_SUFFIX "@LIARA_INTERFACES_PRERELEASE_SUFFIX@"
+
 #ifdef __cplusplus
 }
 #endif
