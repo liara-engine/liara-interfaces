@@ -34,6 +34,9 @@ set_target_properties(test_interfaces_c PROPERTIES
 add_test(NAME test_interfaces_c COMMAND test_interfaces_c)
 set_tests_properties(test_interfaces_c PROPERTIES LABELS "unit")
 
+add_test(NAME test_abi_oracle COMMAND liara_abi_oracle --self-test)
+set_tests_properties(test_abi_oracle PROPERTIES LABELS "unit")
+
 if(LIARA_ZIG_EXECUTABLE)
     if(CMAKE_HOST_SYSTEM_NAME STREQUAL "Linux")
         add_test(NAME test_zig_linux

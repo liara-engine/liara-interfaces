@@ -15,6 +15,18 @@ file(READ "${CMAKE_CURRENT_SOURCE_DIR}/.release-please-manifest.json" RELEASE_PL
 string(JSON PROJECT_VERSION GET ${RELEASE_PLEASE_MANIFEST} ".")
 message(STATUS "LiaraInterfaces version: ${PROJECT_VERSION}")
 
+# A pre-release is `X.Y.Z-alpha.N`. project(VERSION) takes the numbers alone, so the alpha number reaches config.h
+# separately. Anything else is refused: an unrecognized suffix dropped here would be compiled in as the final version.
+if(NOT PROJECT_VERSION MATCHES "^([0-9]+\\.[0-9]+\\.[0-9]+)(-alpha\\.([1-9][0-9]*))?$")
+    message(FATAL_ERROR "liara-interfaces version '${PROJECT_VERSION}' is neither X.Y.Z nor X.Y.Z-alpha.N")
+endif()
+set(PROJECT_VERSION "${CMAKE_MATCH_1}")
+set(LIARA_INTERFACES_PRERELEASE_SUFFIX "${CMAKE_MATCH_2}")
+set(LIARA_INTERFACES_PRERELEASE "${CMAKE_MATCH_3}")
+if(NOT LIARA_INTERFACES_PRERELEASE)
+    set(LIARA_INTERFACES_PRERELEASE 0)
+endif()
+
 project(LiaraInterfaces
         VERSION ${PROJECT_VERSION}
         DESCRIPTION "C ABI headers shared by all Liara modules"

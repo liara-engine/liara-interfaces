@@ -127,3 +127,34 @@ TEST_CASE("liara_version_provides") {
         }
     }
 }
+
+TEST_CASE("liara_version_provides_prerelease") {
+    constexpr uint32_t v1 = LIARA_MAKE_VERSION_UNSAFE(1, 0, 0);
+    constexpr uint32_t v2 = LIARA_MAKE_VERSION_UNSAFE(2, 0, 0);
+    constexpr uint32_t v2Minor = LIARA_MAKE_VERSION_UNSAFE(2, 1, 0);
+
+    SUBCASE("an alpha is compatible with itself alone") {
+        CHECK(liara_version_provides_prerelease(v2, 1, v2, 1) == LIARA_VERSION_COMPAT_EXACT);
+        CHECK(liara_version_provides_prerelease(v2, 2, v2, 1) == LIARA_VERSION_COMPAT_INCOMPATIBLE);
+        CHECK(liara_version_provides_prerelease(v2, 1, v2, 2) == LIARA_VERSION_COMPAT_INCOMPATIBLE);
+        CHECK(liara_version_provides_prerelease(v2Minor, 1, v2, 1) == LIARA_VERSION_COMPAT_INCOMPATIBLE);
+    }
+
+    SUBCASE("an alpha and a final version refuse each other, whichever side it is on") {
+        CHECK(liara_version_provides_prerelease(v2, 1, v2, 0) == LIARA_VERSION_COMPAT_INCOMPATIBLE);
+        CHECK(liara_version_provides_prerelease(v2, 0, v2, 1) == LIARA_VERSION_COMPAT_INCOMPATIBLE);
+        CHECK(liara_version_provides_prerelease(v2Minor, 1, v2, 0) == LIARA_VERSION_COMPAT_INCOMPATIBLE);
+    }
+
+    SUBCASE("two final versions follow liara_version_provides") {
+        CHECK(liara_version_provides_prerelease(v2, 0, v2, 0) == LIARA_VERSION_COMPAT_EXACT);
+        CHECK(liara_version_provides_prerelease(v2Minor, 0, v2, 0) == LIARA_VERSION_COMPAT_COMPATIBLE);
+        CHECK(liara_version_provides_prerelease(v1, 0, v2, 0) == LIARA_VERSION_COMPAT_INCOMPATIBLE);
+    }
+}
+
+TEST_CASE("liara_abi_is_compatible") {
+    CHECK(liara_abi_is_compatible(LIARA_ABI_VERSION, LIARA_ABI_VERSION_PRERELEASE) == LIARA_VERSION_COMPAT_EXACT);
+    CHECK(liara_abi_is_compatible(LIARA_ABI_VERSION, LIARA_ABI_VERSION_PRERELEASE + 1U)
+          == LIARA_VERSION_COMPAT_INCOMPATIBLE);
+}

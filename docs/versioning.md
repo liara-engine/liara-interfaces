@@ -39,6 +39,7 @@ enum {
     LIARA_ABI_VERSION_MAJOR = LIARA_PRIVATE_CMAKE_VERSION_MAJOR,
     LIARA_ABI_VERSION_MINOR = LIARA_PRIVATE_CMAKE_VERSION_MINOR,
     LIARA_ABI_VERSION_PATCH = LIARA_PRIVATE_CMAKE_VERSION_PATCH,
+    LIARA_ABI_VERSION_PRERELEASE = LIARA_PRIVATE_CMAKE_VERSION_PRERELEASE,
 };
 
 #define LIARA_ABI_VERSION \
@@ -47,5 +48,7 @@ enum {
 ```
 
 One source of truth, the project version, drives both the released package version and the compiled-in constant, so the two cannot drift. Every module consuming the interface captures `LIARA_ABI_VERSION` at its own compile time, which is what makes the later negotiation meaningful: the number a module reports is the contract it was actually built against, not the one it happens to be sitting next to.
+
+`LIARA_ABI_VERSION_PRERELEASE` is the number of the alpha, and 0 for a final version. The word has no room for it, so `LIARA_ABI_VERSION` is the same for `2.0.0-alpha.1`, `2.0.0-alpha.2` and `2.0.0`, and only `LIARA_ABI_VERSION_STR` shows the difference. [The negotiation](./negotiation/#pre-releases) takes both.
 
 The practical consequence for anyone changing an interface: bumping the version is not an edit to a header. It is a release, driven by the conventional commit, and [the process](./process/) says what that looks like.
