@@ -229,7 +229,8 @@ int main(const int argc, char* const argv[]) {
     int malformed = 0;
 
     while (fgets(line, sizeof line, stdin) != NULL) {
-        line[strcspn(line, "\r\n")] = '\0';
+        char* const line_end = strpbrk(line, "\r\n");
+        if (line_end != NULL) { *line_end = '\0'; }
         if (line[0] == '\0' || line[0] == '#') { continue; }
 
         char left[LIARA_LINE_MAX_LENGTH];
