@@ -1,4 +1,5 @@
 /**
+ * @internal
  * @file renderer_functions.h
  * @brief The liara_renderer_* entry points expressed as data, for a host that resolves them at run time.
  */

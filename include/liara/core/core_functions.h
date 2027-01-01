@@ -1,4 +1,5 @@
 /**
+ * @internal
  * @file core_functions.h
  * @brief The liara_core_* entry points expressed as data, for a host that resolves them at run time.
  */
