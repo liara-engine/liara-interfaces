@@ -221,7 +221,7 @@ LIARA_RENDERER_API liara_result_t liara_renderer_window_resized(liara_renderer_h
  *
  * @threadsafety This function is not thread-safe with respect to the renderer it is given. @endthreadsafety
  *
- * @warning Experimental. Part of the v0.1 render packet experiment. Expected to be replaced wholesale in ABI 2.0.0,
+ * @warning Experimental. Part of the v0.1 render packet experiment. Expected to be replaced wholesale in ABI 0.4.0,
  *          when v0.2 designs the real packet from what this one taught. Do not extend it to avoid that rewrite.
  */
 LIARA_RENDERER_API liara_result_t liara_renderer_mesh_upload(liara_renderer_handle_t* renderer,
@@ -247,7 +247,7 @@ LIARA_RENDERER_API liara_result_t liara_renderer_mesh_upload(liara_renderer_hand
  *
  * @threadsafety This function is not thread-safe with respect to the renderer it is given. @endthreadsafety
  *
- * @warning Experimental. Part of the v0.1 render packet experiment. Expected to be replaced wholesale in ABI 2.0.0,
+ * @warning Experimental. Part of the v0.1 render packet experiment. Expected to be replaced wholesale in ABI 0.4.0,
  *          when v0.2 designs the real packet from what this one taught. Do not extend it to avoid that rewrite.
  */
 LIARA_RENDERER_API liara_result_t liara_renderer_mesh_release(liara_renderer_handle_t* renderer, liara_mesh_id_t mesh);

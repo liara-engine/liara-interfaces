@@ -15,7 +15,7 @@ Every module depends on it, and on nothing else. A breaking change here forces a
 
 ## Status
 
-**Phase 0.** The header set is incomplete and changes freely. Under the 0.0.x compatibility rule, a consumer pinned to one patch version does not accept another.
+**Version 0.x.** The header set is incomplete and breaks often. Every breaking change raises the minor, so a consumer built against one minor does not accept another. 1.0.0 is kept for a contract meant to stay stable.
 
 ## Documentation
 

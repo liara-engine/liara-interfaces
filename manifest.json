@@ -20,6 +20,9 @@
     },
     "0.2.3": {},
     "0.2.4": {},
-    "0.2.5": {}
+    "0.2.5": {},
+    "0.3.0": {
+      "note": "First version capable of drawing a triangle."
+    }
   }
 }

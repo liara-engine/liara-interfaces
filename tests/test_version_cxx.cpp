@@ -113,6 +113,22 @@ TEST_CASE("liara_version_provides") {
          .required = LIARA_MAKE_VERSION_UNSAFE(0, 0, 5),
          .expected = LIARA_VERSION_COMPAT_INCOMPATIBLE,
          .label = "0.0.x required"         },
+        {.provided = LIARA_MAKE_VERSION_UNSAFE(0, 4, 0),
+         .required = LIARA_MAKE_VERSION_UNSAFE(0, 3, 0),
+         .expected = LIARA_VERSION_COMPAT_INCOMPATIBLE,
+         .label = "0.x: newer minor breaks"},
+        {.provided = LIARA_MAKE_VERSION_UNSAFE(0, 3, 0),
+         .required = LIARA_MAKE_VERSION_UNSAFE(0, 4, 0),
+         .expected = LIARA_VERSION_COMPAT_INCOMPATIBLE,
+         .label = "0.x: older minor"       },
+        {.provided = LIARA_MAKE_VERSION_UNSAFE(0, 3, 2),
+         .required = LIARA_MAKE_VERSION_UNSAFE(0, 3, 1),
+         .expected = LIARA_VERSION_COMPAT_COMPATIBLE,
+         .label = "0.x: newer patch adds"  },
+        {.provided = LIARA_MAKE_VERSION_UNSAFE(0, 3, 0),
+         .required = LIARA_MAKE_VERSION_UNSAFE(0, 3, 1),
+         .expected = LIARA_VERSION_COMPAT_INCOMPATIBLE,
+         .label = "0.x: older patch lacks" },
     };
 
     for (auto& [provided, required, expected, label] : cases) {

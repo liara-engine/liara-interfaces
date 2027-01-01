@@ -146,7 +146,7 @@ LIARA_CORE_API liara_result_t liara_core_get_render_packet(const liara_core_hand
  * @threadsafety This function is thread-safe as long as it is not called concurrently with other functions that
  * modify the core's state. @endthreadsafety
  *
- * @warning Experimental. Part of the v0.1 render packet experiment. Expected to be replaced wholesale in ABI 2.0.0,
+ * @warning Experimental. Part of the v0.1 render packet experiment. Expected to be replaced wholesale in ABI 0.4.0,
  *          when v0.2 designs the real packet from what this one taught. Do not extend it to avoid that rewrite.
  */
 LIARA_CORE_API liara_result_t liara_core_draw_mesh(liara_core_handle_t* core_handle, liara_mesh_id_t mesh);

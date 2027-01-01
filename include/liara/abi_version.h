@@ -45,9 +45,9 @@ LIARA_STATIC_ASSERT(LIARA_ABI_VERSION_PATCH <= LIARA_VERSION_PATCH_MASK, "Patch 
  */
 typedef enum liara_version_compat {
     LIARA_VERSION_COMPAT_EXACT = 0,       // identical
-    LIARA_VERSION_COMPAT_COMPATIBLE = 1,  // provider newer minor, fully usable
-    // 2 was DEGRADED, removed in ABI 1.0.0. See ADR 0011. The value is left as a hole for no wrong meaning
-    LIARA_VERSION_COMPAT_INCOMPATIBLE = 3,  // major mismatch, older minor, or 0.0.x or alpha inequality
+    LIARA_VERSION_COMPAT_COMPATIBLE = 1,  // provider newer minor, or newer patch in 0.x; fully usable
+    // 2 was DEGRADED, removed in ABI 0.3.0. See ADR 0011. The value is left as a hole for no wrong meaning
+    LIARA_VERSION_COMPAT_INCOMPATIBLE = 3,  // breaking difference, older provider, or 0.0.x or alpha inequality
 } liara_version_compat_t;
 
 /**
@@ -138,12 +138,15 @@ static inline const char* liara_version_compat_str(const liara_version_compat_t 
 /**
  * @brief Inline function to determine the compatibility of a provided version with a required version.
  *
- * This function checks the compatibility of a provided version with a required version based on their major and minor
- * version components. It returns an enumeration value indicating the level of compatibility between the two versions.
+ * This function checks the compatibility of a provided version with a required version based on their major, minor and
+ * patch version components. It returns an enumeration value indicating the level of compatibility between the two
+ * versions.
  *
  * The rule, in order: identical versions are EXACT; differing majors are INCOMPATIBLE; a 0.0.x
- * version on either side demands exact equality and is otherwise INCOMPATIBLE; an older provided
- * minor is INCOMPATIBLE; anything else is COMPATIBLE.
+ * version on either side demands exact equality and is otherwise INCOMPATIBLE; while the major is 0,
+ * the minors must be equal and an older provided patch is INCOMPATIBLE, since a breaking change raises
+ * the minor there and an addition raises the patch; from 1.0.0, an older provided minor is
+ * INCOMPATIBLE; anything else is COMPATIBLE.
  *
  * @param[in] provided The version being offered — typically a module's reported ABI version.
  * @param[in] required The version being asked for — typically the caller's LIARA_ABI_VERSION.
@@ -158,6 +161,13 @@ LIARA_CONSTEXPR_FN liara_version_compat_t liara_version_provides(const uint32_t 
     if ((LIARA_VERSION_MAJOR(provided) == 0U && LIARA_VERSION_MINOR(provided) == 0U)
         || (LIARA_VERSION_MAJOR(required) == 0U && LIARA_VERSION_MINOR(required) == 0U)) {
         return LIARA_VERSION_COMPAT_INCOMPATIBLE;
+    }
+
+    if (LIARA_VERSION_MAJOR(provided) == 0U) {
+        return (LIARA_VERSION_MINOR(provided) == LIARA_VERSION_MINOR(required)
+                && LIARA_VERSION_PATCH(provided) >= LIARA_VERSION_PATCH(required))
+                   ? LIARA_VERSION_COMPAT_COMPATIBLE
+                   : LIARA_VERSION_COMPAT_INCOMPATIBLE;
     }
 
     if (LIARA_VERSION_MINOR(provided) < LIARA_VERSION_MINOR(required)) { return LIARA_VERSION_COMPAT_INCOMPATIBLE; }

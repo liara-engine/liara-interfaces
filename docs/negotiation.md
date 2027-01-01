@@ -61,9 +61,12 @@ Between two final versions, applied in order:
 1. **Identical versions are `EXACT`.** Nothing else is tested.
 2. **Different majors are never compatible.** Major encodes breaking change, and no minor or patch bridges it.
 3. **If either side is a 0.0.x version, only exact equality is compatible.** Pre-0.1 is the Phase 0 playground and promises nothing in either direction, so a 0.0.x version neither satisfies nor is satisfied by anything but itself.
-4. **Otherwise, a provided minor at or above the required minor is `COMPATIBLE`, and below it is `INCOMPATIBLE`.** Minor bumps are additive, so a newer provider satisfies an older requirement.
+4. **While the major is 0, the minors must be equal, and the provided patch must be at or above the required one.** Before 1.0.0 a breaking change raises the minor and an addition raises the patch, so 0.4.0 does not satisfy 0.3.0, and 0.3.0 may lack a function that 0.3.1 declares.
+5. **From 1.0.0, a provided minor at or above the required minor is `COMPATIBLE`, and below it is `INCOMPATIBLE`.** Minor bumps are additive there, so a newer provider satisfies an older requirement.
 
-Rule 3 is the one place this departs from ordinary semver, and it is the strictest of the readings available. The alternative, treating a 0.0.x requirement as an ordinary minor comparison, would let a playground version pass silently for a released one, and the failure would surface as undefined behavior at a layout mismatch rather than as a refusal at load time.
+Rule 4 is rule 5 moved down one component, which is how Cargo reads a 0.x version too. [ADR 0022](https://liara-engine.liara-engine-documentation.workers.dev/liara/latest/guides/adr/0022-staying-on-0x-until-the-contract-is-stable/) records why it was missing until ABI 0.3.0. A patch that only touches documentation is refused like any other when the provider is the older side, because a version number does not say what a patch contains.
+
+Rule 3 is the strictest of the readings available. The alternative, comparing 0.0.x versions by their patch as rule 4 does, would let a playground version pass silently for a released one, and the failure would surface as undefined behavior at a layout mismatch rather than as a refusal at load time.
 
 The argument order is load-bearing and easy to invert, which is why the parameters are named `provided` and `required` rather than being two anonymous `uint32_t`. At the most common call site a wrapper removes the hazard entirely:
 
@@ -76,7 +79,7 @@ liara_version_compat_t liara_abi_is_compatible(uint32_t module_abi, uint32_t mod
 
 An ABI version may be an alpha, `2.0.0-alpha.1`. **An alpha is compatible with itself and nothing else**, not with another alpha of the same version, and not with the final one. Breaking changes land between two alphas without raising the version, so nothing weaker would be true.
 
-The packed word is the same for all of them, which is why the number travels beside it, in `abi_prerelease`. This rule is tested before the four above, and applies as soon as either side has a number:
+The packed word is the same for all of them, which is why the number travels beside it, in `abi_prerelease`. This rule is tested before the five above, and applies as soon as either side has a number:
 
 ```c
 liara_version_compat_t liara_version_provides_prerelease(uint32_t provided, uint32_t provided_prerelease,
@@ -90,18 +93,18 @@ liara_version_compat_t liara_version_provides_prerelease(uint32_t provided, uint
 ```c
 typedef enum liara_version_compat {
     LIARA_VERSION_COMPAT_EXACT        = 0,  // identical
-    LIARA_VERSION_COMPAT_COMPATIBLE   = 1,  // provider newer minor, fully usable
-    LIARA_VERSION_COMPAT_INCOMPATIBLE = 3,  // major mismatch, older minor, or 0.0.x or alpha inequality
+    LIARA_VERSION_COMPAT_COMPATIBLE   = 1,  // provider newer minor, or newer patch in 0.x; fully usable
+    LIARA_VERSION_COMPAT_INCOMPATIBLE = 3,  // breaking difference, older provider, or 0.0.x or alpha inequality
 } liara_version_compat_t;
 ```
 
-`EXACT` and `COMPATIBLE` both mean proceed. Under `COMPATIBLE` the provider is a newer minor than required, so everything the host calls exists.
+`EXACT` and `COMPATIBLE` both mean proceed. Under `COMPATIBLE` the provider is newer than required without a breaking change in between, so everything the host calls exists.
 
-`INCOMPATIBLE` means refuse. The majors differ, the provider is an older minor, or a 0.0.x version or an alpha was not matched exactly.
+`INCOMPATIBLE` means refuse. A breaking change separates the two versions, the provider is the older one, or a 0.0.x version or an alpha was not matched exactly.
 
 The value 2 was `DEGRADED`, which let an older minor through with some of its functions missing. [ADR 0011](https://liara-engine.liara-engine-documentation.workers.dev/liara/latest/guides/adr/0011-removing-the-degraded-compatibility-state/) removed it, and the number is not reused.
 
-Patch never affects the outcome, except under rule 3. Above 0.0.x it is documentation and comments and is ignored entirely. Under rule 3, equality is exact and therefore includes patch, which is the point: in the playground, two patches apart is as good as unrelated.
+From 1.0.0, patch never affects the outcome: it is documentation and comments and is ignored entirely. Below it, patch counts. Under rule 4 it carries the additions, so an older provided patch is refused. Under rule 3, equality is exact and therefore includes patch, which is the point: in the playground, two patches apart is as good as unrelated.
 
 ## Who runs it
 

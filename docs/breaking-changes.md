@@ -29,6 +29,8 @@ sidebar:
 | Adding a failure code to a function that already returns `liara_result_t`                                       | MINOR |
 | Documentation, comments, whitespace                                                                             | PATCH |
 
+The table reads as written from 1.0.0. While the ABI is at 0.x each level moves down one component: a `MAJOR` row raises the minor, and a `MINOR` or `PATCH` row raises the patch. The commit does not change, `feat!` with its footer for the first and `feat` for the second, since release-please does the shift. [The compatibility rule](./negotiation/#the-compatibility-rule) reads versions the same way.
+
 Three of these rows deserve a note.
 
 **Changing the meaning of a parameter** is a major bump that no tool detects. The signature is unchanged, so the ABI snapshot shows no diff and the layout freeze sees nothing, which leaves the conventional commit and the `BREAKING CHANGE` footer as the entire mechanism. Nothing catches you forgetting.
