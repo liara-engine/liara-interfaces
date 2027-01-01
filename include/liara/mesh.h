@@ -6,7 +6,7 @@
  * The renderer receives a mesh through `liara_renderer_mesh_upload`, keyed by an identifier its source chose, and a
  * render packet's drawables refer to it by that identifier. In v0.1 the host is the source; from v0.3, `liara-assets`.
  *
- * @warning Experimental. Part of the v0.1 render packet experiment. Expected to be replaced wholesale in ABI 2.0.0,
+ * @warning Experimental. Part of the v0.1 render packet experiment. Expected to be replaced wholesale in ABI 0.4.0,
  *          when v0.2 designs the real packet from what this one taught. Do not extend it to avoid that rewrite.
  */
 
@@ -26,7 +26,7 @@ extern "C" {
  *
  * Opaque to everything but its source: a consumer compares identifiers and never reads meaning into their bits.
  *
- * @warning Experimental. Part of the v0.1 render packet experiment. Expected to be replaced wholesale in ABI 2.0.0,
+ * @warning Experimental. Part of the v0.1 render packet experiment. Expected to be replaced wholesale in ABI 0.4.0,
  *          when v0.2 designs the real packet from what this one taught. Do not extend it to avoid that rewrite.
  */
 LIARA_TYPEDEF(uint64_t, liara_mesh_id_t);
@@ -34,7 +34,7 @@ LIARA_TYPEDEF(uint64_t, liara_mesh_id_t);
 /**
  * @brief Never a valid mesh. A drawable never carries it, and `liara_core_draw_mesh` takes it as "draw nothing".
  *
- * @warning Experimental. Part of the v0.1 render packet experiment. Expected to be replaced wholesale in ABI 2.0.0,
+ * @warning Experimental. Part of the v0.1 render packet experiment. Expected to be replaced wholesale in ABI 0.4.0,
  *          when v0.2 designs the real packet from what this one taught. Do not extend it to avoid that rewrite.
  */
 #define LIARA_MESH_ID_NONE LIARA_STATIC_CAST(liara_mesh_id_t, 0)
@@ -49,7 +49,7 @@ LIARA_TYPEDEF(uint64_t, liara_mesh_id_t);
  *
  * @threadsafety Plain data, with no thread-safety concerns of its own. @endthreadsafety
  *
- * @warning Experimental. Part of the v0.1 render packet experiment. Expected to be replaced wholesale in ABI 2.0.0,
+ * @warning Experimental. Part of the v0.1 render packet experiment. Expected to be replaced wholesale in ABI 0.4.0,
  *          when v0.2 designs the real packet from what this one taught. Do not extend it to avoid that rewrite.
  */
 LIARA_TYPEDEF_STRUCT(liara_mesh_data_t, uint32_t struct_version; /**< LIARA_MESH_DATA_VERSION. */
@@ -67,7 +67,7 @@ LIARA_TYPEDEF_STRUCT(liara_mesh_data_t, uint32_t struct_version; /**< LIARA_MESH
 /**
  * @brief Current version of liara_mesh_data_t.
  *
- * @warning Experimental. Part of the v0.1 render packet experiment. Expected to be replaced wholesale in ABI 2.0.0,
+ * @warning Experimental. Part of the v0.1 render packet experiment. Expected to be replaced wholesale in ABI 0.4.0,
  *          when v0.2 designs the real packet from what this one taught. Do not extend it to avoid that rewrite.
  */
 #define LIARA_MESH_DATA_VERSION 1U

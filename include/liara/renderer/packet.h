@@ -9,7 +9,7 @@
  * The packet's `struct_version` covers every structure it reaches: views and drawables carry no version of their own,
  * since the stride of an array cannot depend on a field of its elements.
  *
- * @warning Experimental. Part of the v0.1 render packet experiment. Expected to be replaced wholesale in ABI 2.0.0,
+ * @warning Experimental. Part of the v0.1 render packet experiment. Expected to be replaced wholesale in ABI 0.4.0,
  *          when v0.2 designs the real packet from what this one taught. Do not extend it to avoid that rewrite.
  */
 
@@ -28,7 +28,7 @@ extern "C" {
 /**
  * @brief Identifies what a view draws into.
  *
- * @warning Experimental. Part of the v0.1 render packet experiment. Expected to be replaced wholesale in ABI 2.0.0,
+ * @warning Experimental. Part of the v0.1 render packet experiment. Expected to be replaced wholesale in ABI 0.4.0,
  *          when v0.2 designs the real packet from what this one taught. Do not extend it to avoid that rewrite.
  */
 LIARA_TYPEDEF(uint64_t, liara_render_target_id_t);
@@ -36,7 +36,7 @@ LIARA_TYPEDEF(uint64_t, liara_render_target_id_t);
 /**
  * @brief Never a valid target. A view carrying it is refused.
  *
- * @warning Experimental. Part of the v0.1 render packet experiment. Expected to be replaced wholesale in ABI 2.0.0,
+ * @warning Experimental. Part of the v0.1 render packet experiment. Expected to be replaced wholesale in ABI 0.4.0,
  *          when v0.2 designs the real packet from what this one taught. Do not extend it to avoid that rewrite.
  */
 #define LIARA_RENDER_TARGET_NONE LIARA_STATIC_CAST(liara_render_target_id_t, 0)
@@ -44,7 +44,7 @@ LIARA_TYPEDEF(uint64_t, liara_render_target_id_t);
 /**
  * @brief The window the renderer presents to, the only target in this version.
  *
- * @warning Experimental. Part of the v0.1 render packet experiment. Expected to be replaced wholesale in ABI 2.0.0,
+ * @warning Experimental. Part of the v0.1 render packet experiment. Expected to be replaced wholesale in ABI 0.4.0,
  *          when v0.2 designs the real packet from what this one taught. Do not extend it to avoid that rewrite.
  */
 #define LIARA_RENDER_TARGET_WINDOW LIARA_STATIC_CAST(liara_render_target_id_t, 1)
@@ -58,7 +58,7 @@ LIARA_TYPEDEF(uint64_t, liara_render_target_id_t);
  *
  * @threadsafety Plain data, with no thread-safety concerns of its own. @endthreadsafety
  *
- * @warning Experimental. Part of the v0.1 render packet experiment. Expected to be replaced wholesale in ABI 2.0.0,
+ * @warning Experimental. Part of the v0.1 render packet experiment. Expected to be replaced wholesale in ABI 0.4.0,
  *          when v0.2 designs the real packet from what this one taught. Do not extend it to avoid that rewrite.
  */
 LIARA_TYPEDEF_STRUCT(liara_render_viewport_t, float x; /**< Left edge. */
@@ -74,7 +74,7 @@ LIARA_TYPEDEF_STRUCT(liara_render_viewport_t, float x; /**< Left edge. */
  *
  * @threadsafety Plain data, with no thread-safety concerns of its own. @endthreadsafety
  *
- * @warning Experimental. Part of the v0.1 render packet experiment. Expected to be replaced wholesale in ABI 2.0.0,
+ * @warning Experimental. Part of the v0.1 render packet experiment. Expected to be replaced wholesale in ABI 0.4.0,
  *          when v0.2 designs the real packet from what this one taught. Do not extend it to avoid that rewrite.
  */
 LIARA_TYPEDEF_STRUCT(liara_render_drawable_t,
@@ -93,7 +93,7 @@ LIARA_TYPEDEF_STRUCT(liara_render_drawable_t,
  *
  * @threadsafety Plain data, with no thread-safety concerns of its own. @endthreadsafety
  *
- * @warning Experimental. Part of the v0.1 render packet experiment. Expected to be replaced wholesale in ABI 2.0.0,
+ * @warning Experimental. Part of the v0.1 render packet experiment. Expected to be replaced wholesale in ABI 0.4.0,
  *          when v0.2 designs the real packet from what this one taught. Do not extend it to avoid that rewrite.
  */
 LIARA_TYPEDEF_STRUCT(liara_render_view_t, liara_render_target_id_t target; /**< Never LIARA_RENDER_TARGET_NONE. */
@@ -110,7 +110,7 @@ LIARA_TYPEDEF_STRUCT(liara_render_view_t, liara_render_target_id_t target; /**< 
  * @threadsafety Plain data, with no thread-safety concerns of its own. The lifetime of every pointer in the packet is
  *               documented by whichever function produces it (see `liara_core_get_render_packet`). @endthreadsafety
  *
- * @warning Experimental. Part of the v0.1 render packet experiment. Expected to be replaced wholesale in ABI 2.0.0,
+ * @warning Experimental. Part of the v0.1 render packet experiment. Expected to be replaced wholesale in ABI 0.4.0,
  *          when v0.2 designs the real packet from what this one taught. Do not extend it to avoid that rewrite.
  */
 LIARA_TYPEDEF_STRUCT(liara_render_packet_t,
@@ -123,7 +123,7 @@ LIARA_TYPEDEF_STRUCT(liara_render_packet_t,
 /**
  * @brief Current version of liara_render_packet_t, and of every structure it reaches.
  *
- * @warning Experimental. Part of the v0.1 render packet experiment. Expected to be replaced wholesale in ABI 2.0.0,
+ * @warning Experimental. Part of the v0.1 render packet experiment. Expected to be replaced wholesale in ABI 0.4.0,
  *          when v0.2 designs the real packet from what this one taught. Do not extend it to avoid that rewrite.
  */
 #define LIARA_RENDER_PACKET_VERSION 2U
