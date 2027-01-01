@@ -7,6 +7,43 @@ sidebar:
 
 # Changelog
 
+## [0.3.0](https://github.com/liara-engine/liara-interfaces/compare/v0.2.5...v0.3.0) (2027-01-01)
+
+
+### ⚠ BREAKING CHANGES
+
+* **version:** liara_version_provides, and liara_abi_is_compatible through it, answer INCOMPATIBLE for two 0.x versions whose minors differ, and for a provided 0.x patch older than the required one.
+* **version:** liara_module_info_t::reserved is renamed abi_prerelease, to be set to LIARA_ABI_VERSION_PRERELEASE, and liara_abi_is_compatible takes the module's abi_prerelease as a second argument.
+* liara_render_packet_t is replaced by a packet of views (LIARA_RENDER_PACKET_VERSION 2) whose drawables reference meshes uploaded through liara_renderer_mesh_upload; liara_core_draw_mesh is added.
+* liara_renderer_create takes a const liara_renderer_create_info_t* before its output parameter.
+* **core,renderer:** liara_core_destroy and liara_renderer_destroy return void instead of liara_result_t and take a non-const handle. A caller that checked the return value no longer compiles.
+* remove DEGRADED compatibility state ([#34](https://github.com/liara-engine/liara-interfaces/issues/34))
+* **core:** and call liara_core_update once per tick.
+
+### Features
+
+* add entry point definitions for runtime loading of modules ([#35](https://github.com/liara-engine/liara-interfaces/issues/35)) ([a8b8bd3](https://github.com/liara-engine/liara-interfaces/commit/a8b8bd3186b396b326f8133353f3c75ec58753a7))
+* an experimental render packet of views and mesh references, and mesh upload ([#41](https://github.com/liara-engine/liara-interfaces/issues/41)) ([c71438b](https://github.com/liara-engine/liara-interfaces/commit/c71438be61eba88e529abb707f0b8a2f2547a481))
+* **core:** remove the provisional loop entry points ([#33](https://github.com/liara-engine/liara-interfaces/issues/33)) ([afb9ce8](https://github.com/liara-engine/liara-interfaces/commit/afb9ce8456e0e63fb5b9220dae824d74b43380ed))
+* document renderer creation failures and the unknown-code rule ([#39](https://github.com/liara-engine/liara-interfaces/issues/39)) ([d959fa0](https://github.com/liara-engine/liara-interfaces/commit/d959fa026c823b742e6498fb7db0cbd3e01a0ab2))
+* give renderer creation a create-info, and add presentation result codes ([#40](https://github.com/liara-engine/liara-interfaces/issues/40)) ([f800fff](https://github.com/liara-engine/liara-interfaces/commit/f800fff46051a53c0f6eeae6a91b637ab2477593))
+* **platform:** add platform lifecycle, and time and signal entry points ([#37](https://github.com/liara-engine/liara-interfaces/issues/37)) ([28e6796](https://github.com/liara-engine/liara-interfaces/commit/28e67969a1aac696af5e06ed75ce676e0ae11b6e))
+* **platform:** declare the platform module namespace ([#31](https://github.com/liara-engine/liara-interfaces/issues/31)) ([b548532](https://github.com/liara-engine/liara-interfaces/commit/b548532ff98b22fab7d5f721cbc7aa8cefa7b819))
+* **platform:** windows, their native handle and events ([#38](https://github.com/liara-engine/liara-interfaces/issues/38)) ([679ab76](https://github.com/liara-engine/liara-interfaces/commit/679ab76d0e02bdd6389543a61dad8999a53f1ba6))
+* remove DEGRADED compatibility state ([#34](https://github.com/liara-engine/liara-interfaces/issues/34)) ([db11f6d](https://github.com/liara-engine/liara-interfaces/commit/db11f6d0f04e55821e393f28ad7ea8316e18a414))
+* tell the renderer its window was resized ([#42](https://github.com/liara-engine/liara-interfaces/issues/42)) ([76d2739](https://github.com/liara-engine/liara-interfaces/commit/76d2739fc5c8c18ec01520e126c5227943126256))
+* **version:** tell ABI alphas apart in the negotiation ([#43](https://github.com/liara-engine/liara-interfaces/issues/43)) ([0500ee1](https://github.com/liara-engine/liara-interfaces/commit/0500ee169a6a9a56abae72768d2ffe08170b7da5))
+
+
+### Bug Fixes
+
+* **version:** refuse a different minor while the major is 0 ([#45](https://github.com/liara-engine/liara-interfaces/issues/45)) ([8015fc1](https://github.com/liara-engine/liara-interfaces/commit/8015fc18cef6ce9be48d43c2accf72d98b625a47))
+
+
+### Code Refactoring
+
+* **core,renderer:** destroy returns void and takes a mutable handle ([#36](https://github.com/liara-engine/liara-interfaces/issues/36)) ([c20d8ae](https://github.com/liara-engine/liara-interfaces/commit/c20d8ae816e2953a78a4894dec60c30db220b516))
+
 ## [0.2.5](https://github.com/liara-engine/liara-interfaces/compare/v0.2.4...v0.2.5) (2026-09-20)
 
 
